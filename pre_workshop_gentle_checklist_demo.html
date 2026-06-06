@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדריך הכנה לסדנת מורה־יוצר בעידן ה־AI</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --cream: #f8efd9;
+      --ink: #2f3741;
+      --muted: #687280;
+      --pencil: #62666d;
+      --blue: #cfe8f3;
+      --blue-dark: #407286;
+      --peach: #ffd8bd;
+      --peach-dark: #a65f37;
+      --green: #d9ecd6;
+      --green-dark: #517353;
+      --pink: #f4d5df;
+      --pink-dark: #8d5365;
+      --yellow: #fff0b8;
+      --yellow-dark: #7d6634;
+      --lavender: #e1daf5;
+      --lavender-dark: #655a8c;
+      --line: rgba(74, 82, 91, 0.28);
+      --shadow: 0 18px 38px rgba(55, 48, 37, 0.12);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Assistant", "Rubik", "Arial", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 216, 189, .55), transparent 24%),
+        radial-gradient(circle at 90% 15%, rgba(207, 232, 243, .65), transparent 27%),
+        radial-gradient(circle at 78% 86%, rgba(217, 236, 214, .75), transparent 28%),
+        linear-gradient(180deg, #fffaf0 0%, #f8efd9 100%);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(98, 102, 109, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(98, 102, 109, .03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page { width: min(1120px, calc(100% - 28px)); margin: 0 auto; }
+
+    .topbar {
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 250, 240, .82);
+      border-bottom: 2px dashed rgba(98, 102, 109, .18);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+
+    .brand-doodle {
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--pencil);
+      border-radius: 16px 20px 14px 18px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      transform: rotate(-3deg);
+      box-shadow: 4px 5px 0 rgba(98,102,109,.11);
+    }
+
+    .brand-doodle svg { width: 27px; height: 27px; }
+
+    .progress-wrap { min-width: 260px; max-width: 360px; flex: 1; }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .progress {
+      height: 12px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      transition: width .25s ease;
+    }
+
+    .hero {
+      padding: 56px 0 34px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 900;
+      color: var(--blue-dark);
+      transform: rotate(-1deg);
+      box-shadow: 3px 4px 0 rgba(98,102,109,.08);
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.18; letter-spacing: -0.045em; }
+    h1 { font-size: clamp(2.35rem, 6vw, 5rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 3.15rem); }
+    h3 { font-size: 1.35rem; }
+
+    .lead {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+      max-width: 740px;
+    }
+
+    .hero-note {
+      background: rgba(255,255,255,.62);
+      border: 2px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 24px;
+      color: var(--muted);
+      box-shadow: 5px 7px 0 rgba(98,102,109,.06);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.62);
+      border: 2px solid var(--line);
+      border-radius: 34px 28px 38px 25px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transform: rotate(1deg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card:after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      top: -4px;
+      width: 88px;
+      height: 28px;
+      background: rgba(244,213,223,.75);
+      border: 2px solid rgba(98,102,109,.18);
+      transform: rotate(-7deg);
+      border-radius: 5px;
+    }
+
+    .doodle-center {
+      display: grid;
+      place-items: center;
+      margin: 12px auto 18px;
+      width: 190px;
+      height: 190px;
+      border-radius: 48% 52% 45% 55%;
+      background: var(--green);
+      border: 2px solid var(--line);
+    }
+
+    .doodle-center svg { width: 128px; height: 128px; }
+
+    .quick-list { display: grid; gap: 10px; margin-top: 16px; }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .quick-item span:first-child {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--yellow-dark);
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    section { padding: 38px 0; }
+
+    .chapter {
+      background: rgba(255,255,255,.54);
+      border: 2px solid var(--line);
+      border-radius: 34px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 7px 8px 0 rgba(98,102,109,.06);
+      position: relative;
+    }
+
+    .chapter-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .chapter-letter {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px 19px 24px 18px;
+      border: 2px solid var(--pencil);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      box-shadow: 4px 5px 0 rgba(98,102,109,.1);
+    }
+
+    .chapter:nth-of-type(1) .chapter-letter { background: var(--yellow); color: var(--yellow-dark); transform: rotate(-3deg); }
+    .chapter:nth-of-type(2) .chapter-letter { background: var(--blue); color: var(--blue-dark); transform: rotate(2deg); }
+    .chapter:nth-of-type(3) .chapter-letter { background: var(--green); color: var(--green-dark); transform: rotate(-2deg); }
+    .chapter:nth-of-type(4) .chapter-letter { background: var(--pink); color: var(--pink-dark); transform: rotate(2deg); }
+    .chapter:nth-of-type(5) .chapter-letter { background: var(--lavender); color: var(--lavender-dark); transform: rotate(-1deg); }
+
+    .chapter-title p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .tasks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .task {
+      background: var(--paper);
+      border: 2px dashed rgba(98, 102, 109, .28);
+      border-radius: 24px 18px 26px 20px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 13px;
+      align-items: start;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      min-height: 112px;
+    }
+
+    .task:hover {
+      transform: translateY(-2px);
+      border-color: rgba(64, 114, 134, .55);
+    }
+
+    .task input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .box {
+      width: 34px;
+      height: 34px;
+      border: 2.4px solid var(--pencil);
+      border-radius: 11px 9px 12px 10px;
+      background: #fffefa;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      cursor: pointer;
+      margin-top: 2px;
+      box-shadow: 2px 3px 0 rgba(98,102,109,.08);
+    }
+
+    .box svg {
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      transform: scale(.6) rotate(-12deg);
+      transition: .16s ease;
+    }
+
+    .task.checked {
+      background: rgba(217, 236, 214, .72);
+      border-color: rgba(81, 115, 83, .45);
+    }
+
+    .task.checked .box {
+      background: var(--green);
+      border-color: var(--green-dark);
+    }
+
+    .task.checked .box svg {
+      opacity: 1;
+      transform: scale(1) rotate(-5deg);
+    }
+
+    .task.checked .task-title {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: rgba(81,115,83,.55);
+      color: var(--green-dark);
+    }
+
+    .task-text { min-width: 0; }
+
+    .task-title {
+      display: block;
+      font-weight: 900;
+      font-size: 1.06rem;
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+
+    .task small {
+      display: block;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .mini-action {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid rgba(98, 102, 109, .22);
+      background: rgba(207, 232, 243, .45);
+      color: var(--blue-dark);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: .86rem;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .project-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .project-card {
+      background: rgba(255,250,240,.82);
+      border: 2px solid var(--line);
+      border-radius: 23px 19px 25px 18px;
+      padding: 16px;
+      box-shadow: 4px 5px 0 rgba(98,102,109,.06);
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--line);
+      margin-bottom: 12px;
+      background: var(--peach);
+      font-weight: 900;
+      font-size: 1.35rem;
+    }
+
+    .project-card:nth-child(2) .project-icon { background: var(--blue); }
+    .project-card:nth-child(3) .project-icon { background: var(--green); }
+    .project-card:nth-child(4) .project-icon { background: var(--pink); }
+
+    .project-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .gentle-box {
+      margin-top: 18px;
+      background: rgba(255, 240, 184, .45);
+      border: 2px dashed rgba(125, 102, 52, .35);
+      border-radius: 24px;
+      padding: 18px;
+      color: #665229;
+    }
+
+    .footer-cta {
+      background: rgba(255,255,255,.64);
+      border: 2px solid var(--line);
+      border-radius: 34px;
+      padding: 30px;
+      margin: 24px 0 50px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-cta h2 { margin-bottom: 12px; }
+
+    .footer-cta p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto 22px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 2px solid var(--pencil);
+      background: var(--blue);
+      color: var(--blue-dark);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 900;
+      box-shadow: 4px 5px 0 rgba(98,102,109,.1);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn.secondary {
+      background: var(--yellow);
+      color: var(--yellow-dark);
+    }
+
+    .saved {
+      font-size: .9rem;
+      color: var(--green-dark);
+      font-weight: 900;
+      margin-top: 9px;
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .tasks, .project-cards { grid-template-columns: 1fr; }
+
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .progress-wrap {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .chapter { padding: 20px 16px; }
+      .chapter-header { grid-template-columns: 1fr; }
+      .hero { padding-top: 32px; }
+      .task { grid-template-columns: auto 1fr; padding: 15px; }
+    }
+
+    @media print {
+      .topbar, .buttons, .mini-action { display: none !important; }
+      body { background: white; }
+      .chapter, .hero-card, .footer-cta { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="page topbar-inner">
+      <div class="brand">
+        <div class="brand-doodle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M18 44c6-8 4-15 14-23 8-6 20 1 16 12-3 8-11 10-15 18" stroke="#62666d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M24 50h18M27 57h12" stroke="#62666d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M15 17l-5-5M48 15l5-6M32 10V4" stroke="#62666d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>מדריך הכנה לסדנת מורה־יוצר</span>
+      </div>
+
+      <div class="progress-wrap" aria-label="התקדמות">
+        <div class="progress-label">
+          <span>ההתקדמות שלי</span>
+          <span id="progressText">0 מתוך 14</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="saved" id="savedText"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page hero">
+      <div>
+        <span class="sticker">לפני הסדנה · 20–30 דקות הכנה רגועה</span>
+        <h1>בואו נגיע עם רעיון קטן, מחשב פתוח, ופחות לחץ</h1>
+        <p class="lead">
+          המדריך הזה מסדר את ההכנה לפי חשיבות: קודם הרעיון, אחר כך בחירת מסלול,
+          ורק לאחר מכן בדיקות מחשב וחשבונות. אפשר לסמן וי על כל משימה שהסתיימה.
+        </p>
+        <div class="hero-note">
+          אין צורך לדעת קוד. אין צורך להבין GitHub. אין צורך להיות “טובים בטכנולוגיה”.
+          המטרה היא להגיע עם התחלה טובה — לא עם שלמות.
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="doodle-center" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none">
+            <path d="M26 77c10 12 35 18 57 5 21-13 18-45 2-56-18-12-48-4-61 17-8 14-9 24 2 34z" fill="#fffaf0" stroke="#62666d" stroke-width="3"/>
+            <path d="M39 69h39M41 78h31M46 87h20" stroke="#62666d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M43 55c7-10 10-19 23-26 11-6 22 7 15 18-5 8-13 9-18 18" stroke="#62666d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 31l-7-7M90 32l8-8M60 20V10" stroke="#62666d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>מה הכי חשוב?</h3>
+        <div class="quick-list">
+          <div class="quick-item"><span>1</span><div>לבחור צורך קטן מהעבודה שלך.</div></div>
+          <div class="quick-item"><span>2</span><div>לבחור מסלול פרויקט אחד.</div></div>
+          <div class="quick-item"><span>3</span><div>לוודא שיש מחשב, מטען וגישה למייל.</div></div>
+          <div class="quick-item"><span>4</span><div>לנסות לפתוח חשבונות — בלי לחץ.</div></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="page" id="chapters">
+
+      <article class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-letter">א</div>
+          <div class="chapter-title">
+            <h2>הרעיון הקטן</h2>
+            <p>זה הפרק החשוב ביותר. לפני כל כלי וטכנולוגיה, נבחר בעיה קטנה ואמיתית מהעבודה שלך.</p>
+          </div>
+        </div>
+
+        <div class="tasks">
+          <label class="task">
+            <input type="checkbox" data-task="idea-1">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">חשבתי על משימה אחת שחוזרת על עצמה בעבודה שלי</span>
+              <small>לדוגמה: כתיבת שאלות, הכנת כרטיסיות, איסוף משוב, הצגת מיזם, בניית מחוון.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="idea-2">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">ניסחתי משפט רעיון אחד</span>
+              <small>אני רוצה כלי שעוזר לי ל_____ כדי ש_____.</small>
+              <span class="mini-action">אפשר לכתוב את זה במחברת או בטופס ההכנה</span>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="idea-3">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">וידאתי שהרעיון קטן מספיק לסדנה</span>
+              <small>לא מערכת שלמה לבית הספר. כן התחלה קטנה: כלי, דף, טופס, מחולל או מאגר בסיסי.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="idea-4">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">בחרתי מי אמור להשתמש בכלי</span>
+              <small>רק אני? תלמידים? מורים? צוות חינוכי? קהילה? הבחירה הזו תעזור לנו לבנות נכון.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="gentle-box">
+          טיפ קטן: רעיון טוב לסדנה הוא רעיון שאפשר להסביר למישהו אחר בפחות מחצי דקה.
+        </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-letter">ב</div>
+          <div class="chapter-title">
+            <h2>בחירת מסלול פרויקט</h2>
+            <p>כדי לא ללכת לאיבוד, נבחר מסלול אחד. לא חייבים להמציא הכול מאפס.</p>
+          </div>
+        </div>
+
+        <div class="project-cards">
+          <div class="project-card">
+            <div class="project-icon">✎</div>
+            <h3>מחולל שאלות</h3>
+            <p>מזינים נושא, שכבת גיל ורמת קושי — ומקבלים שאלות לשיעור או תרגול.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-icon">▣</div>
+            <h3>מאגר כרטיסיות</h3>
+            <p>מושגים, דמויות, מקורות או תאריכים בכרטיסיות פשוטות לתרגול.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-icon">⌂</div>
+            <h3>דף נחיתה</h3>
+            <p>דף יפה להצגת מיזם, בית מדרש, פעילות, קורס או פרויקט בית־ספרי.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-icon">☑</div>
+            <h3>כלי משוב</h3>
+            <p>איסוף תגובות קצרות מתלמידים, מורים או משתתפים בפעילות.</p>
+          </div>
+        </div>
+
+        <div class="tasks" style="margin-top: 16px;">
+          <label class="task">
+            <input type="checkbox" data-task="track-1">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">בחרתי מסלול פרויקט אחד</span>
+              <small>אפשר לשנות בהמשך, אבל לסדנה כדאי להגיע עם כיוון אחד.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="track-2">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">חשבתי מה המשתמש יעשה במסך הראשון</span>
+              <small>לדוגמה: יכתוב נושא, ילחץ על כפתור, יקרא הסבר, ימלא טופס או יבחר כרטיסייה.</small>
+            </span>
+          </label>
+        </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-letter">ג</div>
+          <div class="chapter-title">
+            <h2>המכשירים והגישה</h2>
+            <p>עכשיו עוברים לבדיקה טכנית קצרה. המטרה אינה להתקדם לבד, אלא לוודא שלא נתקעים על הדברים הפשוטים.</p>
+          </div>
+        </div>
+
+        <div class="tasks">
+          <label class="task">
+            <input type="checkbox" data-task="device-1">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">יש לי מחשב נייד שאביא לסדנה</span>
+              <small>עדיף מחשב אישי שנוח לעבוד עליו. טלפון בלבד לא יספיק.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="device-2">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">המטען נכנס לתיק</span>
+              <small>נשמע קטן, מציל סדנאות שלמות.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="device-3">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">אני מצליח/ה להיכנס למייל מהמחשב</span>
+              <small>נשתמש במייל לאישורי כניסה, קישורים ושמירת פרטים.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="device-4">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">יש לי דפדפן Chrome או דפדפן עדכני אחר</span>
+              <small>אם אינך בטוח/ה — לא נורא. נבדוק יחד בסדנה.</small>
+            </span>
+          </label>
+        </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-letter">ד</div>
+          <div class="chapter-title">
+            <h2>חשבונות — רק אם מסתדר</h2>
+            <p>רצוי לנסות לפתוח חשבונות מראש, אבל זו אינה בחינה. אם הסתבכתם, עוצרים ומביאים את המחשב.</p>
+          </div>
+        </div>
+
+        <div class="tasks">
+          <label class="task">
+            <input type="checkbox" data-task="account-1">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">ניסיתי לפתוח חשבון Claude</span>
+              <small>אם הצליח — מצוין. אם לא הצליח — לא קרה כלום. לא מתקינים דברים מאתרים לא מוכרים.</small>
+              <a class="mini-action" href="https://claude.ai/" target="_blank" rel="noopener">פתיחת Claude</a>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="account-2">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">ניסיתי לפתוח חשבון GitHub</span>
+              <small>GitHub יעזור לנו בהמשך לשמור גרסאות. כרגע לא צריך להבין אותו.</small>
+              <a class="mini-action" href="https://github.com/signup" target="_blank" rel="noopener">פתיחת GitHub</a>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="account-3">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">שמרתי את פרטי הכניסה במקום בטוח</span>
+              <small>לא כותבים סיסמאות בצ׳אט AI. לא שולחים סיסמאות למנחה.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="gentle-box">
+          חשוב: אם אתר מבקש מכם להוריד תוכנה לא מוכרת, לשלם, או למסור פרטים חריגים — עצרו. נבדוק יחד.
+        </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-letter">ה</div>
+          <div class="chapter-title">
+            <h2>לא לשכוח</h2>
+            <p>רשימה קצרה לסוף. הדברים הקטנים שמונעים תקלות גדולות.</p>
+          </div>
+        </div>
+
+        <div class="tasks">
+          <label class="task">
+            <input type="checkbox" data-task="remember-1">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">לא אביא מידע אישי על תלמידים</span>
+              <small>לא שמות, לא ציונים, לא הערכות אישיות, לא פרטי קשר. נעבוד עם דוגמאות כלליות או דמיוניות.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="remember-2">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">אביא דוגמה אחת מחומרי ההוראה שלי, אם יש</span>
+              <small>למשל דף עבודה, מקור, מחוון, רשימת מושגים או רעיון לפעילות. בלי מידע רגיש.</small>
+            </span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox" data-task="remember-3">
+            <span class="box"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5l6 6L25 9" stroke="#517353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="task-text">
+              <span class="task-title">אזכור שהמטרה היא התחלה, לא מוצר מושלם</span>
+              <small>בסדנה נבנה אב־טיפוס. את השיפור, הפרסום וההעמקה נעשה בהמשך.</small>
+            </span>
+          </label>
+        </div>
+      </article>
+    </section>
+
+    <section class="page">
+      <div class="footer-cta">
+        <h2>סיימת את רוב הסימונים? מצוין.</h2>
+        <p>
+          גם אם לא — עדיין אפשר להגיע. הדבר החשוב ביותר הוא רעיון קטן, מחשב נייד, וגישה למייל.
+          את השאר אפשר לפתור יחד.
+        </p>
+        <div class="buttons">
+          <a class="btn" href="#" onclick="alert('כאן נחבר בהמשך את טופס ההכנה בגוגל.'); return false;">למילוי טופס ההכנה</a>
+          <button class="btn secondary" onclick="window.print()">הדפסת רשימת ההכנה</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-task]'));
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const savedText = document.getElementById('savedText');
+    const storageKey = 'ai_teacher_workshop_prep_tasks_v2';
+
+    function applyCheckedClass() {
+      boxes.forEach(box => {
+        const task = box.closest('.task');
+        if (box.checked) task.classList.add('checked');
+        else task.classList.remove('checked');
+      });
+    }
+
+    function load() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        boxes.forEach(box => {
+          box.checked = Boolean(saved[box.dataset.task]);
+        });
+      } catch (e) {}
+      applyCheckedClass();
+      updateProgress(false);
+    }
+
+    function save() {
+      const data = {};
+      boxes.forEach(box => data[box.dataset.task] = box.checked);
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      savedText.textContent = 'נשמר בדפדפן הזה ✓';
+      window.clearTimeout(window.__savedTimer);
+      window.__savedTimer = window.setTimeout(() => savedText.textContent = '', 1600);
+    }
+
+    function updateProgress(showSaved = true) {
+      applyCheckedClass();
+      const done = boxes.filter(box => box.checked).length;
+      const total = boxes.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressText.textContent = `${done} מתוך ${total}`;
+      progressBar.style.width = `${pct}%`;
+      if (showSaved) save();
+    }
+
+    boxes.forEach(box => box.addEventListener('change', () => updateProgress(true)));
+    load();
+  </script>
+</body>
+</html>
